@@ -22,3 +22,20 @@ sed '/^$/d' info.txt
 sed '/Databases\|Security/!d' info.txt
 实列10：删除文件的指定范围内的行中匹配指定模式的行
 sed '1,4{/etc\./d}' info.txt
+
+sed 向文件插入
+
+1：sed '5a\
+> my good ' info.txt
+向文件info.txt第五行增加my good
+
+2：sed '/cool/c\
+> my good ' info.txt
+匹配文件cool的行后，增加 my good
+
+3:sed '$a\
+> ...
+> ...
+> ... ' info.txt
+在文件尾增加多行内容
+4：sed '3
